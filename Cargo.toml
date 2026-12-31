@@ -2,7 +2,8 @@
 name = "php-switch"
 version = "1.0.1"
 edition = "2024"
-description = "A Windows desktop app for switching PHP versions and managing per-version Xdebug settings."
+description = "Install PHP builds side by side on Windows, switch versions in the same terminal, and toggle Xdebug per version."
+repository = "https://github.com/worps/php_switch"
 license = "Apache-2.0"
 include = [
     "/build.rs",
@@ -10,8 +11,9 @@ include = [
     "/ui/*",
     "/tools/*.ps1",
     "/docs/versions.png",
+    "/docs/releases/*.md",
     "/README.md",
-    "/README.en.md",
+    "/README.zh-CN.md",
     "/LICENSE",
 ]
 
