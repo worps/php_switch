@@ -1,0 +1,36 @@
+[package]
+name = "php-switch"
+version = "1.0.1"
+edition = "2024"
+description = "A Windows desktop app for switching PHP versions and managing per-version Xdebug settings."
+license = "Apache-2.0"
+include = [
+    "/build.rs",
+    "/src/**/*.rs",
+    "/ui/*",
+    "/tools/*.ps1",
+    "/docs/versions.png",
+    "/README.md",
+    "/README.en.md",
+    "/LICENSE",
+]
+
+[dependencies]
+anyhow = "1"
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+zip = {version = "4", default-features = false, features = ["deflate-flate2-zlib-rs"]}
+winreg = "0.55"
+tao = {version = "0.38", default-features = false, features = ["rwh_06"]}
+tray-icon = {version = "0.28", default-features = false}
+wry = {version = "0.58", default-features = false}
+windows-sys = {version = "0.61", features = ["Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_System_Registry", "Win32_System_Threading", "Win32_Security", "Win32_System_Diagnostics_Debug"]}
+
+[build-dependencies]
+find-msvc-tools = "0.1.18"
+
+[profile.release]
+strip = true
+opt-level = 2
